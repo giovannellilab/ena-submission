@@ -1,0 +1,10 @@
+<PROJECT_SET xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <PROJECT center_name={center_name} alias={alias}>
+        <TITLE>{title}</TITLE>
+        <DESCRIPTION>{description}</DESCRIPTION>
+        <UMBRELLA_PROJECT/>
+        <RELATED_PROJECTS>
+            {children}
+        </RELATED_PROJECTS>
+    </PROJECT>
+</PROJECT_SET>

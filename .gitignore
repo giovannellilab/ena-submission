@@ -176,6 +176,7 @@ cython_debug/
 # Data folders
 data/*
 !data/templates/
+!data/umbrella_templates/
 !data/ExpID_ena_submission_ERC000025.xlsx
 data/templates/milos
 

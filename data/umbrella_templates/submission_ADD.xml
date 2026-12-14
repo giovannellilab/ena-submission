@@ -1,0 +1,10 @@
+<SUBMISSION>
+   <ACTIONS>
+      <ACTION>
+         <ADD/>
+      </ACTION>
+      <ACTION>
+         <HOLD HoldUntilDate="{release_date}"/>
+      </ACTION>
+   </ACTIONS>
+</SUBMISSION>
