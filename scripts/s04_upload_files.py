@@ -3,6 +3,7 @@
 import os
 import argparse
 import pandas as pd
+import shutil
 import subprocess
 import time
 from ruamel.yaml import YAML
@@ -146,13 +147,18 @@ def upload_files(file_list: list, username: str, interactive: bool, dry_run: boo
     # explicitly (via --password on the CLI, or by setting the WEBIN_PASSWORD
     # env var and reading it into args.password before calling this function).
 
+    env = os.environ.copy()
     if aspera:
         if not password:
             raise ValueError(
                 "A password is required for Aspera uploads (--password), "
                 "since ascli does not read credentials from netrc."
             )
-        
+
+        ascp_path = shutil.which("ascp") or os.path.expanduser("~/.aspera/sdk/ascp")
+        # <<< ADD THIS: build an env dict with the password injected >>> 
+        env["ASPERA_SCP_PASS"] = password
+
         with tempfile.NamedTemporaryFile(mode="w", delete=False) as tmp:
             tmp.write("\n".join(file_list) + "\n")
             manifest_path = tmp.name
@@ -191,12 +197,12 @@ def upload_files(file_list: list, username: str, interactive: bool, dry_run: boo
             ]
             print(printable_command)
         else:
-            subprocess.run(upload_command, check=True, text=True)
+            subprocess.run(upload_command, check=True, text=True, env=env)
 
         print(f"First commmand run")
 
     except subprocess.CalledProcessError as e:
-        print(f"Error:", {e.stderr})
+        raise SystemExit(f"Upload failed (exit code {e.returncode})")
 
     end_time = time.time()  # Record end time
     elapsed_time = end_time - start_time  # Compute duration
@@ -230,7 +236,8 @@ def parse_args():
    
     parser.add_argument("-u", "--username",
                         help="User for the submission (e.g. user1).",
-                        type=str
+                        required=True,
+			type=str
     )
     parser.add_argument("-i", "--interactive",
                         help="Whether to perform the upload in interactive mode.",
