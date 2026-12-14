@@ -16,12 +16,11 @@ import argparse
 import os
 import subprocess
 import sys
-import yaml
+from xml.sax.saxutils import escape
 
 from bs4 import BeautifulSoup
-from xml.sax.saxutils import escape
-from scripts.ena_utils import read_config,get_config_variable
 
+from scripts.ena_utils import read_config, get_config_variable
 
 URL_PERMANENT = "https://www.ebi.ac.uk/ena/submit/drop-box/submit/"
 URL_TEST = "https://wwwdev.ebi.ac.uk/ena/submit/drop-box/submit/"
@@ -45,8 +44,6 @@ def main():
         sys.exit("[!] submission_type must be ADD or MODIFY")
 
     template_dir = get_config_variable(data, "template_dir")
-    if not os.path.isabs(template_dir):
-        template_dir = os.path.join(config_dir, template_dir)
 
     registration_type = None if args.registration_type == "null" else args.registration_type
 
@@ -58,10 +55,12 @@ def main():
         output_dir=config_dir,
         alias=get_config_variable(data, "alias"),
         submission_type=submission_type,
+        children=data.get("children") or [],
         user_password=args.user_password,
         registration_type=registration_type,
     )
-    print(f"[+][+][+] Umbrella receipt: {receipt_path}")
+    if receipt_path:
+        print(f"[+][+][+] Receipt: {receipt_path}")
 
 
 def fill_templates(data: dict, template_dir: str, output_dir: str, submission_type: str) -> tuple:
@@ -112,14 +111,15 @@ def register_umbrella(
     output_dir: str,
     alias: str,
     submission_type: str,
+    children: list,
     user_password: str,
     registration_type: str,
 ) -> str:
 
     # --- Preview-only mode ---
     if not registration_type:
-        print("[INFO] Registration_type is empty. Dry-run mode: XML files written, nothing submitted.")
-        return "(none, dry run)"
+        print("[INFO] Dry run: XML files written, NOTHING submitted to ENA.")
+        return None
 
     normalized = registration_type.lower()
     if normalized in ["y", "yes"]:
@@ -155,10 +155,16 @@ def register_umbrella(
 
     message = receipt_output_handling(output_path)
     if message["success"]:
-        print(f"[+] Umbrella receipt saved to: {output_path}")
-        print("[+][+] Umbrella registered Permanently" if permanent else "[+] Umbrella registered Temporarily (TEST)")
-        for acc in message["accessions"]:
-            print(f"    {acc}")
+        where = "PERMANENT (production)" if permanent else "TEST (discarded within 24 h)"
+        umbrella = ", ".join(message["accessions"]) or alias
+        if submission_type == "ADD":
+            print(f"[+][+] NEW umbrella study registered in {where}: {umbrella}")
+            print("[+]    Child projects linked to it:")
+        else:
+            print(f"[+][+] EXISTING umbrella study updated in {where}: {umbrella}")
+            print("[+]    Child projects added to it (already registered, not created by this script):")
+        for child in children:
+            print(f"         - {child}")
     else:
         print("\n".join(f"[!] {k} --> {v}" for k, v in message.items()))
         print("Exiting....")
