@@ -1,0 +1,29 @@
+    <EXPERIMENT alias="$$$EXPERIMENT_ALIAS$$$">
+       <TITLE>$$$EXPERIMENT_TITLE$$$</TITLE>
+       <STUDY_REF accession="$$$STUDY_ID$$$"/>
+       <DESIGN>
+           <DESIGN_DESCRIPTION/>
+           <SAMPLE_DESCRIPTOR accession="$$$SAMPLE_ACCESSION$$$"/>
+           <LIBRARY_DESCRIPTOR>
+               <LIBRARY_NAME/>
+               <LIBRARY_STRATEGY>AMPLICON</LIBRARY_STRATEGY>
+               <LIBRARY_SOURCE>METAGENOMIC</LIBRARY_SOURCE>
+               <LIBRARY_SELECTION>PCR</LIBRARY_SELECTION>
+               <LIBRARY_LAYOUT>
+                   <PAIRED NOMINAL_LENGTH="250"/>
+               </LIBRARY_LAYOUT>
+               <LIBRARY_CONSTRUCTION_PROTOCOL>$$$SEQUENCING_LIBRARY_CONSTRUCTION_PROTOCOL$$$</LIBRARY_CONSTRUCTION_PROTOCOL>
+           </LIBRARY_DESCRIPTOR>
+       </DESIGN>
+       <PLATFORM>
+           <$$$PLATFORM_TYPE$$$>
+               <INSTRUMENT_MODEL>$$$SEQ_INSTRUMENT_MODEL$$$</INSTRUMENT_MODEL>
+           </$$$PLATFORM_TYPE$$$>
+       </PLATFORM>
+       <EXPERIMENT_ATTRIBUTES>
+           <EXPERIMENT_ATTRIBUTE>
+               <TAG>library preparation date</TAG>
+               <VALUE>$$$YEAR$$$</VALUE>
+           </EXPERIMENT_ATTRIBUTE>
+       </EXPERIMENT_ATTRIBUTES>
+   </EXPERIMENT>

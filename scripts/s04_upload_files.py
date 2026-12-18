@@ -78,12 +78,12 @@ def gather_files(
                 samples_dir = raw_data_dir_wgs
                 mapping_samples = readmapping_table_wgs
             
-    elif experiment_type == "16S":
+    elif experiment_type in ["16S","ITS","18S"]:
 
         if not readmapping_table_amp:
-            raise ValueError("For 16S experiment, 'readmapping_table_amplicon' must be provided in the config.")
+            raise ValueError("For f{experiment_type} experiment, 'readmapping_table_amplicon' must be provided in the config.")
         if not raw_data_dir_amp:
-            raise ValueError("For 16S experiment, 'raw_data_dir_amplicon' must be provided in the config.")
+            raise ValueError("For f{experiment_type} experiment, 'raw_data_dir_amplicon' must be provided in the config.")
         else:
             if not os.path.exists(raw_data_dir_amp):
                 raise FileNotFoundError(f"{raw_data_dir_amp} does not exist!")
@@ -227,7 +227,7 @@ def parse_args():
     parser.add_argument("-e", "--experiment_type",
                         help="Either 16S or metagenomics.",
                         type=str,
-                        choices=["WGS", "16S"]
+                        choices=["WGS", "16S", "ITS", "18S"]
     )
     parser.add_argument("-n", "--nested",
                         help="If sequences files are nested within each corrispective sample dir names",

@@ -210,7 +210,7 @@ def parse_args():
         help="String defining either 16S, WGS or both.",
         required=True,
         type=str,
-        choices=["16S","WGS"]
+        choices=["16S","WGS","ITS","18S"]
     )
     parser.add_argument(
         "-u", "--user_password",

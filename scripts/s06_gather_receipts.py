@@ -234,7 +234,7 @@ def save_results_metadata(
         "library_selection",
         "library_strategy"
     ]
-    if experiment_type == "16S":
+    if experiment_type in ["16S","18S","ITS"]:
         ngs_data = [
             str(sequencing_platform),
             str(sequencing_instrument_model),
@@ -297,7 +297,7 @@ def parse_args():
         help="String defining either 16S, WGS or both.",
         type=str,
         nargs='+',              
-        choices=["16S", "WGS"],
+        choices=["16S", "WGS","18S","ITS"],
         default=["16S", "WGS"]
     )
     return parser.parse_args()

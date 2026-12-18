@@ -30,7 +30,7 @@ def main():
     raw_data_dir_amp = get_config_variable(data,"raw_data_dir_amp",args.experiment_types)
     raw_data_dir_wgs = get_config_variable(data,"raw_data_dir_wgs",args.experiment_types)
 
-    if args.experiment_types == "16S":
+    if args.experiment_types in ["16S","ITS","18S"]:
         updated_table, table_file = compute_gather_amp(
             AMP_samples_dir=raw_data_dir_amp,
             mapping_AMP=readmapping_table_amp,
@@ -319,7 +319,7 @@ def parse_args():
     parser.add_argument("-e", "--experiment_types",
                         help="String defining either 16S or WGS",
                         required=True,
-                        choices=["16S", "WGS"]    
+                        choices=["16S", "WGS", "18S", "ITS"]
                         )
     parser.add_argument("-n", "--nested",
                         help="If sequences files are nested within each corrispective sample dir names",

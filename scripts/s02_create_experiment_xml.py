@@ -217,7 +217,7 @@ def parse_args():
                         )
     parser.add_argument("-e", "--experiment_type",
                         help="String defining either 16S, WGS, 18S or ITS sequences",
-                        choices=["16S", "WGS"]
+                        choices=["16S", "WGS", "18S", "ITS"]
                         )
 
     return parser.parse_args()
